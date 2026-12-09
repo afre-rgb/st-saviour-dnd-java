@@ -8,22 +8,30 @@ public class Game {
         // Create Scanner for collecting user input.
         Scanner scanner = new Scanner(System.in);
 
-        // Collect character name from user.
-        System.out.print("Name: ");
-        String name = scanner.nextLine();
+        // Collect roblox username from user.
+        System.out.print("Username: ");
+        String user_name = scanner.nextLine(); 
 
-        // Collect character role from user.
-        System.out.print("Role: ");
-        String role = scanner.nextLine();
+        // Establish role 
+        System.out.print("Role: Type P for Parent or B for Baby"); 
+        String role = scanner.nextLine();  
 
-        System.out.println("Your name is " + name + " and your role is " + role + ".");
+        If role == B
+            role = Baby 
+        If role == P 
+            role = Parent
+
+        System.out.println("Your name is " + user_name + "and you are a" + role + "."); 
+
         
-        // TODO Create character by collecting user input (name + role.
+        // TODO Create character 
+
+        Player you = new Player ( user_name, 100, role, “”);
 
         // TODO Print character sheet.
 
-        // Start the adventure.
-        printDramaticText("Our adventure begins in a shady tavern ...");
+        // Start roblox game.
+        printDramaticText("Welcome to Adopt Me! Cue the music!");
 
         // Roll a d20
         System.out.print("Press Enter to roll a d20.");
