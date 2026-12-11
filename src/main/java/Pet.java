@@ -1,18 +1,14 @@
 public class Pet {
  
-    public string name; 
+    public String name; 
     public int hunger; 
     public int thirst;   
-    public boolean sleep;
-    public boolean hygiene;  
-    public string rarity; 
+    public String rarity; 
 
-    public Pet (string name , int hunger, int thirst, boolean sleep, boolean hygiene, string rarity) {
-
-	this.name = name; 
-	this.hunger = hunger; 
-	this.thirst = thirst; 
-	this.sleep = sleep; 
-    this.hygiene = hygiene;
-    this.rarity = rarity;  
+    public Pet (String name , int hunger, int thirst, String rarity) {
+	    this.name = name; 
+	    this.hunger = hunger; 
+	    this.thirst = thirst; 
+        this.rarity = rarity;  
+    }
 }

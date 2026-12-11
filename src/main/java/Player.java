@@ -1,15 +1,11 @@
 public class Player {
-    public string username; 
+    public String username; 
     public int dinero; 
-    public boolean petorno;  
     public boolean parent;
 
-    public Player (string username , int dinero, boolean petorno, boolean parent) {
-
-	this.username = username; 
-	this.dinero = dinero; 
-	this.petorno = petorno; 
-	this.parent = parent;
-
-
+    public Player (String username , int dinero, boolean parent) {
+	    this.username = username; 
+	    this.dinero = dinero; 
+	    this.parent = parent;
+    }
 }

@@ -10,42 +10,155 @@ public class Game {
 
         // Collect roblox username from user.
         System.out.print("Username: ");
-        String user_name = scanner.nextLine(); 
+        String userName = scanner.nextLine(); 
 
         // Establish role 
         System.out.print("Role: Type P for Parent or B for Baby"); 
-        String role = scanner.nextLine();  
+        String input = scanner.nextLine(); 
 
-        If role == B
-            role = Baby 
-        If role == P 
-            role = Parent
+        String role = "";
 
-        System.out.println("Your name is " + user_name + "and you are a" + role + "."); 
+        if (input.equals("B")) {
+            role = "Baby";
+        }
+        if (input.equals("P")) {
+            role = "Parent";
+        }
+        System.out.println("Your name is " + userName + "and you are a" + role + "."); 
 
         
         // TODO Create character 
+        // FIXME Prompt the user if they are a parent or not, T for true F for false.
 
-        Player you = new Player ( user_name, 100, role, “”);
+        Player you = new Player(userName, 100, true);
 
         // TODO Print character sheet.
 
         // Start roblox game.
-        printDramaticText("Welcome to Adopt Me! Cue the music!");
+        printDramaticText("Welcome to Adopt Me! Cue the music!"); 
 
-        // Roll a d20
-        System.out.print("Press Enter to roll a d20.");
+        // Explain rules  
+
+        printDramaticText("In this game, you have the ability to hatch eggs, take care of pets, and trade them! Nothing is impossible in Adopt Me!"); 
+
+        // Explain how to get money   
+
+        printDramaticText("To obtain more money, keep playing daily for rewards. You also recieve automatic paychecks a couple times a day. You already start off with 100 dollars."); 
+
+        // Hatch an egg (Roll a dice so that the pet is random)
+        System.out.print("Press Enter to hatch a Basic Egg.");
         scanner.nextLine();
 
-        int roll = (int)(Math.random() * 20) + 1;
-        Ascii.drawD20(roll);
+        Pet pet1 =  null;
 
-        // TODO Continue ...
+        int roll = (int)(Math.random() * 5) + 1;
+        Ascii.drawD20(roll); 
+        //Create scenarios for when each animal from the basic egg is hatched using if statements. 
+        if(roll == 1) { 
+            System.out.print("You hatched a Clockwork Mouse! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet1 = new Pet ("Clockwork Mouse", 100, 100, "Common");  
+            String pet1_name = scanner.nextLine();   
+
+        }
+        if(roll == 2) { 
+            System.out.print("You hatched a Poodle! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet1 = new Pet ("Poodle", 100, 100, "Uncommon");  
+            String pet1_name = scanner.nextLine();
+
+        } 
+
+        if(roll == 3) { 
+            System.out.print("You hatched a limited edition Teddy Bear Friend! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet1 = new Pet ("Teddy Bear Friend", 100, 100, "Uncommon");  
+            String pet1_name = scanner.nextLine();
+
+        } 
+
+         if(roll == 4) { 
+            System.out.print("You hatched an Orca! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet1 = new Pet ("Orca", 100, 100, "Ultra-Rare");  
+            String pet1_name = scanner.nextLine(); 
+
+        }
+
+         if(roll == 5) { 
+            System.out.print("You hatched a limited edition Teddy Bear Friend! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet1 = new Pet ("Alicorn", 100, 100, "Legendary");  
+            String pet1_name = scanner.nextLine(); 
+
+        }
+
+        // Day 2 
+        System.out.print("It is the next day. Collect your daily reward."); 
+
+        you.dinero += 75; 
+
+        // Hungry and Thirsty Pet 
+        System.out.print("Your little buddy," + pet1.name + ", is hungry and thirsty. Press E to feed them an apple and quench their thirst with water. This will cost you some money since these products aren't free." );  
+        scanner.nextLine();  
+        you.dinero -= 25;  
+
+        // Collect check 
+
+        System.out.print("Collect your automatic check.");  
+        you.dinero += 50;  
+        scanner.nextLine();  
+
+        // TODO print dinero using you.dinero
+
+        // Hatch another egg. 
+
+        System.out.print("Press Enter to hatch a 2019 Christmas Egg.");
+        scanner.nextLine();
+
+        Pet pet2 = null;
+
+        roll = (int)(Math.random() * 3) + 1;
+        Ascii.drawD20(roll); 
+        //Create scenarios for when each animal from the basic egg is hatched using if statements. 
+        if(roll == 1) { 
+            System.out.print("You hatched a Robin! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet2 = new Pet ("Robin", 100, 100, "Common");  
+            String pet2_name = scanner.nextLine();   
+
+        }
+        if(roll == 2) { 
+            System.out.print("You hatched a Wolf! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet2 = new Pet ("Wolf", 100, 100, "Uncommon");  
+            String pet2_name = scanner.nextLine();
+
+        } 
+
+        if(roll == 3) { 
+            System.out.print("You hatched a limited edition Arctic Fox! Gah, your new pal is so cute. What would you like to name this little guy?.");
+            pet2 = new Pet ("Arctic Fox", 100, 100, "Ultra-Rare");  
+            String pet2_name = scanner.nextLine();
+
+        }  
+
+        // Day 3
+        System.out.print("It is the next day. Collect your daily reward."); 
+
+        you.dinero += 75;  
+
+        //Trade/Roleplay 
+
+        System.out.print("rainbowunicorn22: abc to trade.");  
+        System.out.print("It looks like another player wants to trade with you. Press D for Decline or A for Accept. ");  
+        String trade_decision = scanner.nextLine();  
+
+        
+
+
+
+
+
+        // TODO Continue ... 
     }
         
     public static void printDramaticText(String text) {
         // Delay in milliseconds
-        int delay = 100;
+        int delay = 100; 
 
         for (char c : text.toCharArray()) {
             System.out.print(c);
@@ -58,40 +171,4 @@ public class Game {
         }
         System.out.println();
     }
-
-    // Draws a monster and returns an int which represents the difficulty of roll required.
-    public static int generateMonster() {
-        int r = (int)(Math.random() * 6) + 1;
-        if(r == 1 || r == 2 || r == 3) {
-            String zombie = Character.toString(0x1F9DF);
-            System.out.println("++++++++ " + zombie + " A HORDE OF ZOMBIES " + zombie + " ++++++++");
-            System.out.println("+                                        +");
-            System.out.println("+           roll required:  8            +");
-            System.out.println("+                                        +");
-            System.out.println("++++++++++++++++++++++++++++++++++++++++++");
-
-            return 8;
-        }
-        if(r == 4 || r == 5) {
-            String mask = Character.toString(0x1F3AD);
-            System.out.println("++++++++++ " + mask + " DISGUISED MIMIC " + mask + " +++++++++");
-            System.out.println("+                                        +");
-            System.out.println("+           roll required:  12           +");
-            System.out.println("+                                        +");
-            System.out.println("++++++++++++++++++++++++++++++++++++++++++");
-
-            return 12;
-        }
-        if(r == 6) {
-            String eye = Character.toString(0x1F441);
-            System.out.println("+++++++++++ " + eye +  " EVIL BEHOLDER " + eye + " ++++++++++++");
-            System.out.println("+                                        +");
-            System.out.println("+           roll required:  18           +");
-            System.out.println("+                                        +");
-            System.out.println("++++++++++++++++++++++++++++++++++++++++++");
-
-            return 18;
-        }
-        return -1;
-    } 
 }
